@@ -1,0 +1,21 @@
+{
+  "name": "Virtuelles Hygiene-Skill-Lab",
+  "short_name": "Hygiene Lab",
+  "description": "Ein interaktives Lerntool für klinische Hygiene.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1a73e8",
+  "icons": [
+    {
+      "src": "assets/logo_192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo_512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

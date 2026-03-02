@@ -1,0 +1,1 @@
+../Resources/service-worker.js

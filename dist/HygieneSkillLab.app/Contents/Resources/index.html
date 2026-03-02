@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtuelles Hygiene-Skill-Lab</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- HUD -->
+        <header class="game-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🏥</span>
+                    <h1>Hygiene-Skill-Lab V3</h1>
+                </div>
+                <div class="stats">
+                    <span id="team-display">Team: -</span>
+                </div>
+                <nav class="scene-nav">
+                    <button class="nav-btn active" data-scene="counter">Theke</button>
+                    <button class="nav-btn" data-scene="room">Patientenzimmer</button>
+                </nav>
+            </div>
+        </header>
+
+        <div class="game-main-layout">
+            <!-- Left: Sidebar Checklist -->
+            <aside id="sidebar">
+                <div class="sidebar-header">
+                    📋 HYGIENE-CHECKLISTE
+                </div>
+                <div id="checklist-container">
+                    <!-- Dynamic Checklist Items -->
+                </div>
+                <div class="sidebar-footer">
+                    <div id="mark-counter">Markiert: 0</div>
+                    <button id="finish-scene" class="finish-btn">
+                        <span class="btn-main">RAUM VERLASSEN</span>
+                        <span class="btn-sub">Auswertung starten</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Center: Viewport -->
+            <main class="game-viewport">
+                <div id="scene-canvas">
+                    <img id="scene-image" src="" alt="Game Scene">
+                    <div id="hotspot-container"></div>
+                </div>
+
+                <!-- Zoom Overlay -->
+                <div id="zoom-overlay">
+                    <div class="zoom-content">
+                        <!-- Custom Close Hotspot (Transparent) -->
+                        <div id="close-zoom" class="zoom-close-text"></div>
+                        <img id="zoom-image" src="" alt="Detailansicht">
+                        <div id="zoom-hotspot-container"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Modals -->
+        <div id="modal-container" class="overlay">
+            <div class="modal-content" id="modal-body">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+
+        <!-- Evaluation Overlay -->
+        <div id="evaluation-container" class="overlay">
+            <div class="evaluation-content">
+                <header class="eval-header">
+                    <h2 id="eval-title">AUSWERTUNG</h2>
+                    <div id="eval-team">Team: -</div>
+                </header>
+                <div class="eval-body">
+                    <table id="eval-table">
+                        <thead>
+                            <tr>
+                                <th>Objekt</th>
+                                <th>Status</th>
+                                <th>Info</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <footer class="eval-footer">
+                    <div id="eval-score">Punktzahl: -</div>
+                    <div class="eval-btns">
+                        <button id="repeat-scene" class="secondary-btn">🔄 Wiederholen</button>
+                        <button id="next-scene" class="primary-btn">▶️ Weiter</button>
+                    </div>
+                </footer>
+            </div>
+        </div>
+
+        <!-- Custom Title Screen -->
+        <div id="title-screen-overlay" class="overlay active">
+            <div class="title-image-container">
+                <img src="assets/title_screen.jpg" alt="Hygiene Skill Lab Titelbild" id="title-image">
+                <div id="start-arrow-hotspot" title="Hier klicken zum Starten"></div>
+                <div class="title-credits-small">
+                    Idee & Umsetzung: Claus Clemens<br>
+                    <span class="sub-credits">(Erstellt mit KI-Unterstützung)</span>
+                </div>
+                <!-- Impressum button removed as per request -->
+            </div>
+        </div>
+
+        <!-- Team Name Entry Screen -->
+        <div id="start-overlay" class="overlay">
+            <div class="modal-content">
+                <h2>Hygiene-Lab Setup</h2>
+                <p>Bitte geben Sie Ihren Team-Namen ein:</p>
+                <input type="text" id="team-name-input" placeholder="Team Name..." maxlength="20" autocomplete="off">
+                <button id="start-game" class="primary-btn">Lab betreten</button>
+            </div>
+        </div>
+
+        <!-- Impressum/Credits Modal -->
+        <div id="impressum-overlay" class="overlay">
+            <div class="modal-content impressum-content">
+                <h2>Impressum, Credits & Urheberrechte</h2>
+                <div class="impressum-text">
+                    <h3>Impressum</h3>
+                    <p><strong>Angaben gemäß § 5 TMG:</strong><br>
+                        Claus Clemens<br>
+                        Kirchhofstr. 1<br>
+                        13585 Berlin</p>
+
+                    <p><strong>Kontakt:</strong><br>
+                        E-Mail: claus.clemens@charite.de</p>
+
+                    <p><strong>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</strong><br>
+                        Claus Clemens<br>
+                        Kirchhofstr. 1<br>
+                        13585 Berlin</p>
+
+                    <hr>
+
+                    <h3>Credits & Urheberrecht</h3>
+                    <p><strong>Idee, Konzept und Umsetzung:</strong><br>
+                        Claus Clemens</p>
+
+                    <p><strong>Technische Unterstützung & KI-Tools:</strong><br>
+                        Dieses Projekt wurde unter Zuhilfenahme von Künstlicher Intelligenz erstellt, um das
+                        Lernerlebnis zu optimieren:</p>
+                    <ul>
+                        <li><strong>Texte, Spielmechanik & Logik:</strong> Unterstützt durch Google Gemini (im System
+                            als „Antigravity“/Flash-Modell bezeichnet).</li>
+                        <li><strong>Grafiken & Bildmaterial:</strong> Erstellt mit dem Google Bildgenerierungsmodell
+                            (Modell „Neo Banana“).</li>
+                    </ul>
+
+                    <p><strong>Urheberrechtshinweis:</strong><br>
+                        Alle Konzepte, die didaktische Struktur des Skill-Labs sowie die spezifischen medizinischen
+                        Fehlerszenarien wurden von Claus Clemens konzipiert und implementiert.</p>
+
+                    <hr>
+
+                    <h3>Haftungsausschluss (Disclaimer)</h3>
+                    <p>„Dieses Spiel dient ausschließlich zu Schulungszwecken und ersetzt keine medizinische Ausbildung
+                        oder professionelle Leitlinien. Für die Richtigkeit der Darstellungen im realen klinischen
+                        Alltag wird keine Haftung übernommen.“</p>
+
+                    <div class="modal-footer-center" style="margin-top: 2rem; text-align: center;">
+                        <button id="close-impressum" class="primary-btn">Gelesen & Schließen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js');
+            });
+        }
+    </script>
+</body>
+
+</html>
